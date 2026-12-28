@@ -75,7 +75,12 @@ def _render_pills(skills: list[str], css_class: str, empty_label: str = "None") 
 def _load_or_train_models():
     models_dir = Path(DEFAULT_MODELS_DIR)
     if (models_dir / "evaluation.json").exists():
-        return load_artifacts(models_dir)
+        try:
+            return load_artifacts(models_dir)
+        except Exception:
+            # Saved model incompatible with current Python/scikit-learn version; retrain fresh
+            pass
+
     kaggle_csv = Path("data/UpdatedResumeDataSet.csv")
     csv_path = kaggle_csv if kaggle_csv.exists() else Path("data/resumes.csv")
     if not csv_path.exists():
