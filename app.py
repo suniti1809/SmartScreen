@@ -397,11 +397,6 @@ with tab_models:
             m = artifacts["metrics"]["random_forest"]
             st.pyplot(_plot_confusion_matrix(m["confusion_matrix"], m["labels"], "Random Forest Confusion Matrix"))
 
-    st.info(
-        "Want to train on the full Kaggle Resume Dataset (`UpdatedResumeDataSet.csv` or `Resume.csv`)? "
-        "Run: `python train.py --dataset path/to/UpdatedResumeDataSet.csv` and restart the app."
-    )
-
 
 # ================= TAB 3: BIAS AUDIT (STRETCH GOAL) =================
 with tab_bias:
