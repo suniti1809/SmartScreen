@@ -2,6 +2,8 @@
 
 An end-to-end **NLP classification, semantic ranking, skill-gap analysis, and bias-auditing** application for HR first-pass resume screening.
 
+**Live Demo:** [https://smartscreen.streamlit.app/](https://smartscreen.streamlit.app/)
+
 ## Features Implemented
 
 1. **Resume Cleaning & Skill Extraction** (`src/preprocessing.py`, `src/skills.py`)
@@ -28,7 +30,6 @@ An end-to-end **NLP classification, semantic ranking, skill-gap analysis, and bi
 ## Project Structure
 
 ```text
-mnnit/
 ├── data/                        # Kaggle Resume Dataset CSV & sample PDFs
 ├── notebooks/
 │   └── eda_and_experiments.ipynb # EDA & classifier experiments
@@ -49,37 +50,3 @@ mnnit/
 ├── app.py                       # Streamlit web app
 ├── requirements.txt
 ├── README.md
-└── report.pdf                   # Final project report
-```
-
-## Quick Start
-
-```powershell
-# 1. Train Linear SVM & Random Forest classifiers on the Kaggle Resume Dataset
-python -m src.train
-
-# 2. Run CLI prediction & ranking on sample PDFs
-python -m src.predict
-
-# 3. Run automated tests
-python -m pytest -v
-
-# 4. Launch the Streamlit app
-python -m streamlit run app.py
-```
-
-## Optional Enhanced Backends
-
-The app works completely out of the box. If you'd like to enable Sentence-BERT and spaCy:
-
-```powershell
-python -m pip install sentence-transformers spacy
-python -m spacy download en_core_web_sm
-```
-
-## Bias & Fairness Discussion
-
-Even without explicit demographic features, NLP resume screeners can exhibit bias through:
-- **Spurious lexical associations:** University names, locations, or names appearing disproportionately in certain job categories of the training dataset can shift classifier probabilities.
-- **Length normalization effects:** Extra tokens from longer institution names slightly change TF-IDF/embedding cosine similarity even when skills and experience are identical.
-- **Mitigations implemented:** Toggleable **name/contact redaction**, **college/university redaction**, **structured skill-gap transparency**, and a **built-in counterfactual audit tab**.
